@@ -1,63 +1,142 @@
-# ExLaunch - Luminescent
+<p align="center">
+  <b>⊱ ──────── ✦ ──────── ⊰</b>
+</p>
 
-This repository contains a fork of Martmists-GH's [BDSP_rombase](https://github.com/Martmists-GH/BDSP_rombase), a base for BDSP mods based on Sigma Platinum. This mod base is free to use by anyone under the terms of the [BSD-3-Clause license](./LICENSE).
+<h1 align="center">S I L K D E B U G</h1>
 
-It has been modified to be used for Pokémon Luminescent.
+<p align="center"><i>A needle-sharp debug and practice menu for Hollow Knight: Silksong on Nintendo Switch,<br>
+woven straight into the game's own menus.</i></p>
 
-### Features
+<p align="center">
+  <b>⊱ ──────── ✦ ──────── ⊰</b>
+</p>
 
-- Debug UI (ZL + ZR)
-- Logging over WI-FI or to the Debug UI
-- Custom save data with migration tools built in
-- Dex expansion
-- Infinite TMs
-- Custom Key Items
-- Button remapping for a few actions
-- Support specifying forms in wild encounter tables
-- Exp. Share as item
-- Friendship toggle as flag (1753)
-- Custom menu settings
-- Element inspector for Unity transforms
-- 2-button poketch
+> *Far below the Citadel, past the bells and the thread-choked halls, a hunter keeps a second inventory.
+> It holds no tools and no relics; only the threads that hold Pharloom together, and the means to pull them.*
 
-### Building
+---
 
-## Local Build
-Building requires Linux or a WSL instance for the building process.
+## ✦ What it is
 
-Detailed instructions can be found on [Team Luminescent's website](https://luminescent.team/rom-hacking/exefs/guide#building).
+SilkDebug is an [exlaunch](https://github.com/shadowninja108/exlaunch) module for **Hollow Knight: Silksong** on Switch.
+There is no floating window or overlay menu. Everything lives inside the game's own UI:
 
-## Containerized Build
-To build with Docker and export directly to a local `build` folder, run:
+- A fourth option in the **pause menu**, *Enable Menu / Disable Menu*.
+- When enabled, a new **SilkDebug** page in the inventory, sitting beside the Inventory, Crest, Tasks, Journal and Map pages, with its own icon.
+- Every cheat, tool and setting is a row on that page, navigated with the game's own cursor.
 
-```powershell
-docker buildx build --target artifacts --output type=local,dest=./build .
+It is a port of the PC [Silksong.DebugMod](https://github.com/hk-speedrunning/Silksong.DebugMod), extended with Switch-only extras.
+
+---
+
+## ✦ The threads you may pull
+
+| Page | What's woven in |
+|---|---|
+| **Cheats** | Invincibility · Infinite HP · Infinite silk · Infinite tools · Infinite jump · Noclip · Disable hero collider · Kill all enemies |
+| **Masks & Spools** | Give or take masks, mask shards, spools and spool fragments · Add or take health and silk · Add lifeblood |
+| **Skills** | Swift Step · Cling Grip · Clawline · Silk Soar · Needle Strike · Needolin · Drifter's Cloak · Faydown Cloak · Beastling Call · Elegy of the Deep · *or every skill at once* |
+| **Tools & Crests** | Unlock all tools and crests · Craft or refill tools · Change equipment anywhere · Cursed and cloakless states |
+| **Upgrades** | Needle damage · Silk hearts · Tool pouch · Crafting kit · All fast travel · All maps · **Set maps** · **Map icons** · **100% checklist** |
+| **Consumables** | Rosaries and shell shards |
+| **Extras** | Moon jump · One-hit kill · Run speed · +9999 rosaries and shards |
+| **Time** | Freeze · Advance one frame · Timescale up and down · Force pause |
+| **Visual** | The game's hitbox view · Enemy HP bars · Info panel · Hide HUD, hero, light or vignette · Camera zoom, shake and follow |
+| **Misc** | Set a hazard respawn here · Hazard respawn · Break cocoon · Act 3 world · Reset all cheats |
+| **Dev Menus** | Team Cherry's own cheat and debug menus, left in the game and reachable again |
+
+### ⟡ Set maps
+Lock or unlock **each of the 28 maps on its own**, plus the Quill. Keep the ones you bought, take back the ones you didn't, or reveal a single region.
+
+### ⟡ Map icons
+Show or hide each kind of pin Shakra sells: benches, Bellways, Ventrica, vendors, hot springs, your cocoon, every flea region and the marker types.
+SilkDebug adds two kinds of its own: **mask shard** and **spool fragment** locations, drawn with the inventory's own ancient mask and spool.
+Each one fades from the map the moment you collect it.
+
+### ⟡ 100% checklist
+Every thread the game counts toward your completion, checked against your save: masks, spools, silk hearts, needle, pouch and kit upgrades, every ability, every crest and every tool, each line worth its 1%.
+The total matches the percentage your save file records, and it keeps counting past 100% as new content arrives.
+
+---
+## ✦ Requirements
+
+- A Nintendo Switch running **Atmosphère** custom firmware.
+- **Hollow Knight: Silksong v1.0.30000.** SilkDebug checks the game's code when it starts. On any other version it leaves the game untouched and writes why to its log.
+
+> *A needle forged for one lock will not turn in another.*
+> Support for the December DLC update will follow its release.
+
+---
+
+## ✦ Installation
+
+1. Download the latest release.
+2. Copy its `atmosphere` folder to the root of your SD card, merging with what is there. You should end up with:
+
+```
+sd:/atmosphere/contents/010013C00E930000/exefs/
+├── main.npdm
+└── subsdk9
 ```
 
-This outputs the build artifacts to `./build/atmosphere`, `./build/modmanager`, `./build/ryujinx`, and `./build/yuzu`.
+3. Launch the game.
 
-Docker builds default to `Release`. To generate a debug build instead, set `BUILD_TYPE=Debug`:
+**To remove it,** delete those two files.
 
-```powershell
-docker buildx build --build-arg BUILD_TYPE=Debug --target artifacts --output type=local,dest=./build .
+> ⚠ Back up your saves before you begin. Some threads, once pulled, change your save file: unlocking maps, granting skills, filling the checklist.
+
+---
+
+## ✦ Finding your way
+
+| | |
+|---|---|
+| **Pause menu → Enable Menu** | Weaves the SilkDebug page into your inventory (*Disable Menu* removes it again) |
+| **−** then **L / R** | Open the inventory and turn to the SilkDebug page |
+| **D-pad ↑ ↓** | Move through the rows |
+| **D-pad ← →** | Change page (category) |
+| **A** | Use the highlighted row, or toggle it |
+| **A** on *Set maps*, *Map icons* or *100% checklist* | Opens its list in the middle of the page. **→** enters it, **←** returns, **A** again closes it |
+| **ZL + R3** | Opens Team Cherry's own cheat menu, once *"ZL+R3 opens Team Cherry cheat menu"* is enabled under **Dev Menus** |
+
+The right-hand panel describes whatever the cursor rests on.
+
+---
+
+## ✦ What it leaves on your SD card
+
+```
+sd:/config/silksong-debugmod/
+├── settings.ini    your toggles, menu state and button binds
+├── boot.log        what SilkDebug did at start-up; send this with any bug report
+└── tab_icon.png    optional: your own icon for the SilkDebug page (white on transparent)
 ```
 
-### License
+Button binds can be added to `settings.ini` to fire any action without opening the menu.
 
-This project is licensed under the terms of the [BSD-3-Clause license](./LICENSE). 
-This means you can use this code in your own projects, but you must include the license file in your project. 
-Additionally, on each site where you distribute a modified version of this code, you must:
-- make it clear that the code has been modified, 
-- include a link to the original code, and 
-- include the contents of the license file.
+---
 
-You must repeat this for the projects mentioned in [NOTICE](./NOTICE) as well.
+## ✦ When the thread snaps
 
+- **No *Enable Menu* in the pause menu.** Check that both files are in the right folder and that your game is v1.0.30000. `boot.log` says whether SilkDebug loaded and why it held back.
+- **The game updated.** SilkDebug will stand aside until a matching release is out.
+- **Anything else.** Open an issue and attach `boot.log`.
 
-The authors of this project also wish to discourage others from sub-licensing derivative works under copyleft licenses, such as the GPL, as to encourage the open sharing of code.
+---
+## ✦ Credits
 
-### Credits
+- **[exlaunch](https://github.com/shadowninja108/exlaunch)** by shadowninja108: the loom everything is woven on (GPLv2).
+- **[scarlet-exlaunch-base](https://github.com/craftyboss/scarlet-exlaunch-base)** by CraftyBoss and **[Luminescent_ExLaunch](https://github.com/TeamLumi/Luminescent_ExLaunch)** by Team Lumi: the shared layer and Dear ImGui over NVN.
+- **[Silksong.DebugMod](https://github.com/hk-speedrunning/Silksong.DebugMod)** by the hk-speedrunning community: the PC mod whose features this ports (MIT).
+- **[Dear ImGui](https://github.com/ocornut/imgui)** by Omar Cornut (MIT).
 
-- Martmists-GH - The initial [BDSP_rombase](https://github.com/Martmists-GH/BDSP_rombase) repository
-- shadowninja108 - The initial [exlaunch](https://github.com/shadowninja108/exlaunch) repository
-- craftyboss - The [scarlet-exlaunch-base](https://github.com/craftyboss/scarlet-exlaunch-base) repository, with minor modifications that have been made to make IMGui work on BDSP
+Full license texts are included with each release.
+
+---
+
+<p align="center"><sub>
+SilkDebug is an unofficial fan project. It is not affiliated with or endorsed by Team Cherry or Nintendo.<br>
+Hollow Knight: Silksong is © Team Cherry. No game files are included or distributed. Use it at your own risk, on a game you own.
+</sub></p>
+
+<p align="center"><b>⊱ ──────── ✦ ──────── ⊰</b></p>
