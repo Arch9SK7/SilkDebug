@@ -130,7 +130,6 @@ Button binds can be added to `settings.ini` to fire any action without opening t
 - **[Silksong.DebugMod](https://github.com/hk-speedrunning/Silksong.DebugMod)** by the hk-speedrunning community: the PC mod whose features this ports (MIT).
 - **[Dear ImGui](https://github.com/ocornut/imgui)** by Omar Cornut (MIT).
 
-Full license texts are included with each release.
 
 ---
 
