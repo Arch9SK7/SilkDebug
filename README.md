@@ -38,6 +38,7 @@ It is a port of the PC [Silksong.DebugMod](https://github.com/hk-speedrunning/Si
 | **Skills** | Swift Step · Cling Grip · Clawline · Silk Soar · Needle Strike · Needolin · Drifter's Cloak · Faydown Cloak · Beastling Call · Elegy of the Deep · *or every skill at once* |
 | **Tools & Crests** | Unlock all tools and crests · Craft or refill tools · Change equipment anywhere · Cursed and cloakless states |
 | **Upgrades** | Needle damage · Silk hearts · Tool pouch · Crafting kit · All fast travel · All maps · **Set maps** · **Map icons** · **100% checklist** |
+| **World** | **Respawn bosses** · **Reset arenas** · **Bellway stations** · **Ventrica stations** · **Keys & quills** · **Key items** |
 | **Consumables** | Rosaries and shell shards |
 | **Extras** | Moon jump · One-hit kill · Run speed · +9999 rosaries and shards |
 | **Time** | Freeze · Advance one frame · Timescale up and down · Force pause |
@@ -56,6 +57,18 @@ Each one fades from the map the moment you collect it.
 ### ⟡ 100% checklist
 Every thread the game counts toward your completion, checked against your save: masks, spools, silk hearts, needle, pouch and kit upgrades, every ability, every crest and every tool, each line worth its 1%.
 The total matches the percentage your save file records, and it keeps counting past 100% as new content arrives.
+
+### ⟡ World
+Set Pharloom's fights and roads the way you want them, one row at a time:
+
+- **Respawn bosses:** 37 bosses, each marked *Beaten* or *Waiting*. Bring a beaten boss back to fight again, or mark one as beaten to pass it by. Where a boss's arena keeps its own record, that is reset too.
+- **Reset arenas:** 37 locked-room battles, from Hunter's March to Weavenest Atla. Reset a cleared one and its doors will close on you again.
+- **Bellway stations:** open or close each of the 11 stations the Bell Beast can carry you to. Bone Bottom is always open.
+- **Ventrica stations:** open or close each of the Citadel's 6 tube stations.
+- **Keys & quills:** give or take every key, from Simple Keys and the Architect's Key to Craw Summons and the three Slab keys, and switch between the white, red and purple quills.
+- **Key items:** 55 quest items, hearts, mementos and materials, named exactly as the game names them in your language.
+
+Bosses and arenas change the next time you enter their room. This covers what the PC DebugMod still has on its roadmap: respawning bosses and arenas, giving specific keys and items, and Bellway and Ventrica access.
 
 ---
 ## ✦ Requirements
@@ -83,7 +96,7 @@ sd:/atmosphere/contents/010013C00E930000/exefs/
 
 **To remove it,** delete those two files.
 
-> ⚠ Back up your saves before you begin. Some threads, once pulled, change your save file: unlocking maps, granting skills, filling the checklist.
+> ⚠ Back up your saves before you begin. Some threads, once pulled, change your save file: unlocking maps, granting skills and items, respawning bosses, opening stations.
 
 ---
 
@@ -96,7 +109,7 @@ sd:/atmosphere/contents/010013C00E930000/exefs/
 | **D-pad ↑ ↓** | Move through the rows |
 | **D-pad ← →** | Change page (category) |
 | **A** | Use the highlighted row, or toggle it |
-| **A** on *Set maps*, *Map icons* or *100% checklist* | Opens its list in the middle of the page. **→** enters it, **←** returns, **A** again closes it |
+| **A** on a list row (*Set maps*, *Map icons*, *100% checklist* or any **World** row) | Opens its list in the middle of the page. **→** enters it, **←** returns, **A** again closes it |
 | **ZL + R3** | Opens Team Cherry's own cheat menu, once *"ZL+R3 opens Team Cherry cheat menu"* is enabled under **Dev Menus** |
 
 The right-hand panel describes whatever the cursor rests on.
@@ -129,7 +142,8 @@ Button binds can be added to `settings.ini` to fire any action without opening t
 - **[scarlet-exlaunch-base](https://github.com/craftyboss/scarlet-exlaunch-base)** by CraftyBoss and **[Luminescent_ExLaunch](https://github.com/TeamLumi/Luminescent_ExLaunch)** by Team Lumi: the shared layer and Dear ImGui over NVN.
 - **[Silksong.DebugMod](https://github.com/hk-speedrunning/Silksong.DebugMod)** by the hk-speedrunning community: the PC mod whose features this ports (MIT).
 - **[Dear ImGui](https://github.com/ocornut/imgui)** by Omar Cornut (MIT).
-
+- **New functions coding** by Arch9SK7
+- **Obfuscation** by Bidzilla
 
 ---
 
