@@ -4,7 +4,7 @@
 
 <h1 align="center">S I L K D E B U G</h1>
 
-<p align="center"><i>A needle-sharp debug and practice menu for Hollow Knight: Silksong on Nintendo Switch,<br>
+<p align="center"><i>A needle-sharp debug and practice menu for Hollow Knight: Silksong on Nintendo Switch/Switch 2,<br>
 woven straight into the game's own menus.</i></p>
 
 <p align="center">
@@ -18,7 +18,7 @@ woven straight into the game's own menus.</i></p>
 
 ## ✦ What it is
 
-SilkDebug is an [exlaunch](https://github.com/shadowninja108/exlaunch) module for **Hollow Knight: Silksong** on Switch.
+SilkDebug is an [exlaunch](https://github.com/shadowninja108/exlaunch) module for **Hollow Knight: Silksong** on Switch/Switch 2.
 There is no floating window or overlay menu. Everything lives inside the game's own UI:
 
 - A fourth option in the **pause menu**, *Enable Menu / Disable Menu*.
@@ -73,7 +73,7 @@ Bosses and arenas change the next time you enter their room. This covers what th
 ---
 ## ✦ Requirements
 
-- A Nintendo Switch running **Atmosphère** custom firmware.
+- A Nintendo Switch/Switch 2 running **Atmosphère** or KaiHen custom firmware.
 - **Hollow Knight: Silksong v1.0.30000.** SilkDebug checks the game's code when it starts. On any other version it leaves the game untouched and writes why to its log.
 
 > *A needle forged for one lock will not turn in another.*
