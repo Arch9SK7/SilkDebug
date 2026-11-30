@@ -1,7 +1,7 @@
 #include "logger.h"
 #include "util.h"
 
-static Logger logger; // do not move inside, something something concurrency
+static Logger logger;
 Logger& Logger::instance() {
     return logger;
 }

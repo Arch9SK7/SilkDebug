@@ -1,125 +1,95 @@
+#include <cstring>
+
 #include "exlaunch.hpp"
-#include "fs/fs_mount.hpp"
-#include "socket/Socket.h"
+
+#include "core/core.hpp"
+#include "core/settings.hpp"
+#include "game/offsets.hpp"
+#include "hooks/hooks.hpp"
 #include "logger/logger.h"
-#include "ui/ui.h"
-#include "oe.h"
-#include "checks.hpp"
-#include "features/features.h"
-#include "save/save.h"
-#include "nn/err.h"
-#include "features/activated_features.h"
-#include "data/features.h"
-#include "data/utils.h"
+#include "nn/fs.h"
+#include "ui/ui.hpp"
 
-void logFeatures() {
-    Logger::log("Main Features:\n");
-    for (int i=0; i<FEATURE_COUNT; i++)
-        if (IsActivatedFeature(i))
-            Logger::log(" %s\n", FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Debug Features:\n");
-    for (int i=0; i<DEBUG_FEATURE_COUNT; i++)
-        if (IsActivatedDebugFeature(i))
-            Logger::log(" %s\n", DEBUG_FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Item Features:\n");
-    for (int i=0; i<ITEM_FEATURE_COUNT; i++)
-        if (IsActivatedItemFeature(i))
-            Logger::log(" %s\n", ITEM_FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Key Item Features:\n");
-    for (int i=0; i<KEY_ITEM_FEATURE_COUNT; i++)
-        if (IsActivatedKeyItemFeature(i))
-            Logger::log(" %s\n", KEY_ITEM_FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Small Patch Features:\n");
-    for (int i=0; i<SMALL_PATCH_FEATURE_COUNT; i++)
-        if (IsActivatedSmallPatchFeature(i))
-            Logger::log(" %s\n", SMALL_PATCH_FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Save Data Features:\n");
-    for (int i=0; i<SAVE_FEATURE_COUNT; i++)
-        if (IsActivatedSaveFeature(i))
-            Logger::log(" %s\n", SAVE_FEATURES[i]);
-    Logger::log("\n");
-
-    Logger::log("Battle Features:\n");
-    for (int i=0; i<BATTLE_FEATURE_COUNT; i++)
-        if (IsActivatedBattleFeature(i))
-            Logger::log(" %s\n", BATTLE_FEATURES[i]);
-    Logger::log("\n");
-}
-
-static Socket gSocket {};
-HOOK_DEFINE_TRAMPOLINE(MainInitHook){
-    static void Callback(){
-        R_ABORT_UNLESS(nn::fs::MountSdCardForDebug("sd"));
-
-#if DEBUG_BUILD
-        if (gSocket.init(LOGGER_IP, LOGGER_PORT).isFailure()) {
-            Logger::log("Failed to connect to logging server!\n");
-        } else {
-            Logger::addListener([](const char* message) {
-                gSocket.sendMessage(message);
-            });
-            Logger::log("Connected to logging server!\n");
-        }
-        Logger::log(MODULE_NAME " Loaded!\n");
+#ifndef SILKDEBUG_IMGUI
+#define SILKDEBUG_IMGUI 1
+#endif
+#ifndef SILKDEBUG_GAME_HOOKS
+#define SILKDEBUG_GAME_HOOKS 1
 #endif
 
-        nn::oe::DisplayVersion display_version{};
-        nn::oe::GetDisplayVersion(&display_version);
-        Logger::log("Detected version: %s\n", display_version.name);
+namespace {
+    char g_buildProblem[160] = "";
 
-        // Load activated features
-        exl_save_main();
-        exl_features_main(); // Features JSON is read here
+    constexpr const char* kLogPath = "sd:/config/silksong-debugmod/boot.log";
+    long g_logPos = -1;
+    bool g_sdReady = false;
 
-        if (IsActivatedDebugFeature(array_index(DEBUG_FEATURES, "Feature Logging")))
-            logFeatures();
+    void file_write(const char* msg) {
+        if (!g_sdReady) return;
+        nn::fs::FileHandle h{};
+        if (g_logPos < 0) {
+            nn::fs::CreateDirectory("sd:/config");
+            nn::fs::CreateDirectory("sd:/config/silksong-debugmod");
+            nn::fs::DeleteFile(kLogPath);
+            nn::fs::CreateFile(kLogPath, 0);
+            g_logPos = 0;
+        }
+        if (nn::fs::OpenFile(&h, kLogPath, nn::fs::OpenMode_Write | nn::fs::OpenMode_Append) != 0) return;
+        long n = (long)std::strlen(msg);
+        nn::fs::WriteFile(h, g_logPos, msg, n, nn::fs::WriteOption::CreateOption(nn::fs::WriteOptionFlag_Flush));
+        nn::fs::CloseFile(h);
+        g_logPos += n;
+    }
+}
 
+HOOK_DEFINE_TRAMPOLINE(MainInitHook) {
+    static void Callback() {
+        nn::fs::MountSdCardForDebug("sd");
+        g_sdReady = true;
+        file_write("[boot] nnMain reached, SD mounted\n");
+
+        char line[192];
+        for (int i = 0; core::console::line(i, line, sizeof(line) - 1); i++) {
+            std::strcat(line, "\n");
+            file_write(line);
+        }
+        Logger::addListener(file_write);
+
+        settings::load();
+        if (g_buildProblem[0]) {
+            core::console::log("WRONG GAME BUILD: %s. Game hooks NOT installed; regenerate offsets.hpp.", g_buildProblem);
+        } else {
+            core::console::log("SilkDebug ready (%d required symbols missing)", gen::kMissingRequired);
+        }
+        Logger::log("[boot] calling game nnMain\n");
         Orig();
     }
 };
 
 HOOK_DEFINE_REPLACE(NoAction) {
-    static void Callback() {
-
-    }
+    static void Callback() {}
 };
 
 extern "C" void exl_main(void* x0, void* x1) {
     exl::hook::Initialize();
+    core::console::log("[boot] exl_main: SilkDebug %s%s", SILKDEBUG_IMGUI ? "menu " : "", SILKDEBUG_GAME_HOOKS ? "game-hooks" : "");
 
-    if (!is_game_version(DIAMOND, "1.3.0")) {
-        nn::err::ApplicationErrorArg err(nn::err::MakeErrorCode(nn::err::ErrorCodeCategoryType::unk1, 0x420), "Unsupported game version!",
-                                         "Please make sure you are running Pokemon Brilliant Diamond version 1.3.0.",
-                                         nn::settings::LanguageCode::Make(nn::settings::Language::Language_English));
-        nn::err::ShowApplicationError(err);
-        svcSleepThread(2000000000);
-        EXL_ABORT(0, "Unsupported game version!");
-    }
-
-    // We alloc before this is called
     NoAction::InstallAtSymbol("_ZN2nn2fs12SetAllocatorEPFPvmEPFvS1_mE");
+    MainInitHook::InstallAtSymbol("nnMain");
+    core::console::log("[boot] exl_main: nnMain hooked");
 
-#if DEBUG_BUILD
-    // For logging, we initialize nn::socket before the game does; make the game not call it
-    NoAction::InstallAtOffset(0x01733d88);
-    NoAction::InstallAtOffset(0x01733d78);
+#if SILKDEBUG_GAME_HOOKS
+    if (hooks::verify_build(g_buildProblem, sizeof(g_buildProblem))) {
+        hooks::install_game_hooks();
+        core::console::log("[boot] exl_main: game hooks installed");
+    } else {
+        core::console::log("[boot] exl_main: build mismatch, game hooks skipped");
+    }
 #endif
 
-    MainInitHook::InstallAtSymbol("nnMain");
-
-#if DEBUG_BUILD
-    exl_imgui_main();
-    exl_debug_menu_main();
+#if SILKDEBUG_IMGUI
+    ui::install_imgui_hooks();
+    core::console::log("[boot] exl_main: NVN/ImGui hooks installed");
 #endif
 }
 
