@@ -26,11 +26,11 @@ RUN cmake -G "Unix Makefiles" \
     -Bbuild
 
 RUN --mount=type=cache,target=/root/.cache/ccache \
-    cmake --build build --target RomBase_release_all --parallel "$(nproc)"
+    cmake --build build --target SilkDebug_release_all --parallel "$(nproc)"
 
 FROM scratch AS artifacts
 
-COPY --from=builder /src/build/RomBase_releases/atmosphere/ /atmosphere/
-COPY --from=builder /src/build/RomBase_releases/modmanager/ /modmanager/
-COPY --from=builder /src/build/RomBase_releases/ryujinx/ /ryujinx/
-COPY --from=builder /src/build/RomBase_releases/yuzu/ /yuzu/
+COPY --from=builder /src/build/SilkDebug_releases/atmosphere/ /atmosphere/
+COPY --from=builder /src/build/SilkDebug_releases/modmanager/ /modmanager/
+COPY --from=builder /src/build/SilkDebug_releases/ryujinx/ /ryujinx/
+COPY --from=builder /src/build/SilkDebug_releases/yuzu/ /yuzu/

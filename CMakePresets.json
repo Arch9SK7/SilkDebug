@@ -1,0 +1,127 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/toolchain.cmake",
+      "environment": {
+        "DEVKITPRO": "/opt/devkitpro"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fpermissive -fPIC",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Switch - Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "dev",
+      "displayName": "Switch - Release, unprotected (full hook names in boot.log)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SILKDEBUG_PROTECT": "OFF"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Switch - Debug (logs to sd:/config/silksong-debugmod/log.txt)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "bisect-no-menu",
+      "displayName": "Bisect - game hooks only (no menu)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SILKDEBUG_IMGUI": "OFF"
+      }
+    },
+    {
+      "name": "bisect-no-game-hooks",
+      "displayName": "Bisect - menu only (no game hooks)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SILKDEBUG_GAME_HOOKS": "OFF"
+      }
+    },
+    {
+      "name": "bisect-bare",
+      "displayName": "Bisect - bare loader (no menu, no game hooks)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SILKDEBUG_IMGUI": "OFF",
+        "SILKDEBUG_GAME_HOOKS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    },
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    },
+    {
+      "name": "bisect-no-menu",
+      "configurePreset": "bisect-no-menu",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    },
+    {
+      "name": "bisect-no-game-hooks",
+      "configurePreset": "bisect-no-game-hooks",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    },
+    {
+      "name": "bisect-bare",
+      "configurePreset": "bisect-bare",
+      "targets": [
+        "SilkDebug_release_all"
+      ],
+      "jobs": 8
+    }
+  ]
+}

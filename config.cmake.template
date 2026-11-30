@@ -1,44 +1,14 @@
-# IP for logging
-set(LOGGER_IP 127.0.0.1)
+# Copied to config.cmake on first configure. config.cmake is git-ignored: edit that one.
+
+# Program ID of Hollow Knight: Silksong (base game ID - updates are 010013C00E930800 but load under the base ID).
+set(SILKSONG_TITLE_ID 010013C00E930000)
+
+# Debug builds stream logs over TCP to `cmake --build build --target logger` on your PC.
+set(LOGGER_IP 192.168.1.2)
 set(LOGGER_PORT 3080)
 
-# Switch IP for FTP
+# Switch FTP (sys-ftpd / ftpd) for the *_ftp_atmosphere targets
 set(FTP_IP 192.168.1.1)
 set(FTP_PORT 5000)
 set(FTP_USER abcd)
 set(FTP_PASS xyz123)
-
-# Modules
-add_module(
-        9                               # Module ID
-        RomBase                         # Module name
-        INCLUDE include/nn              # Include directories
-                include/game
-                include
-        SOURCE src/common/              # Source paths
-               src/common/exlaunch/
-               src/mod/
-        SOURCE_SHALLOW imgui/
-        EMBED_BINARIES embedded_files/shaders/imgui.bin
-)
-add_module_variant(
-        RomBase                         # Module name
-        Diamond                         # Variant name
-        0100000011D90000                # Variant Title ID
-        "Pokemon Brilliant Diamond"     # Variant Game Name
-)
-# add_module_variant(
-#         TestMod
-#         Pearl
-#         010018E011D92000
-#         "Pokemon Shining Pearl"
-# )
-
-# Extra cmake code
-add_compile_definitions(
-    DIAMOND=0x0100000011D90000
-    PEARL=0x010018E011D92000
-    # Disable saving to test save migration and changelog
-    #DEBUG_DISABLE_SAVE
-    DEBUG_BUILD=$<CONFIG:Debug>
-)

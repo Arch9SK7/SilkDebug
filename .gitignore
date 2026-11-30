@@ -37,10 +37,20 @@ cmake-build-*/
 *.out
 *.app
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # Config files
 config.cmake
 
 # Script outputs
 socket.log
+
+# Raw game dumps - never commit (the generated offsets.hpp is fine to commit)
+offsets_report.txt
+*.nso
+dump.cs
+script.json
+il2cpp.h
+__pycache__/
