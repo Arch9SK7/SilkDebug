@@ -145,6 +145,8 @@ Button binds can be added to `settings.ini` to fire any action without opening t
 - **New functions coding** by Arch9SK7
 - **Obfuscation** by Bidzilla
 
+
+Disclaimer: This README was cleaned up and stylized by gemini (sorry i know AI is bad, im just bad with readme's)
 ---
 
 <p align="center"><sub>
