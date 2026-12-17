@@ -74,7 +74,7 @@ Bosses and arenas change the next time you enter their room. This covers what th
 ## ✦ Requirements
 
 - A Nintendo Switch/Switch 2 running **Atmosphère** or KaiHen custom firmware.
-- **Hollow Knight: Silksong v1.0.30000.** SilkDebug checks the game's code when it starts. On any other version it leaves the game untouched and writes why to its log.
+- **Hollow Knight: Silksong v1.1.33182.** SilkDebug checks the game's code when it starts. On any other version it leaves the game untouched and writes why to its log.
 
 > *A needle forged for one lock will not turn in another.*
 > Support for the December DLC update will follow its release.
@@ -131,7 +131,7 @@ Button binds can be added to `settings.ini` to fire any action without opening t
 
 ## ✦ When the thread snaps
 
-- **No *Enable Menu* in the pause menu.** Check that both files are in the right folder and that your game is v1.0.30000. `boot.log` says whether SilkDebug loaded and why it held back.
+- **No *Enable Menu* in the pause menu.** Check that both files are in the right folder and that your game is v1.1.33182. `boot.log` says whether SilkDebug loaded and why it held back.
 - **The game updated.** SilkDebug will stand aside until a matching release is out.
 - **Anything else.** Open an issue and attach `boot.log`.
 
